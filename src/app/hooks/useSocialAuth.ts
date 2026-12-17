@@ -9,6 +9,7 @@ const useSocialAuth = () => {
   const handleSocialAuth = async (
     strategy: "oauth_google" | "oauth_github" | "oauth_apple",
   ) => {
+    if (loadingStrategy) return; // guard against concurrent flows
     setLoadingStrategy(strategy);
 
     try {
@@ -19,7 +20,16 @@ const useSocialAuth = () => {
           "Sign-in incomplete",
           "Sign-in did not complete. Please try again.",
         );
+        return;
       }
-    } catch (error) {}
+      await setActive({ session: createdSessionId });
+    } catch (error) {
+      console.log("Error", "Failed to sign in. Please try again.");
+    } finally {
+      setLoadingStrategy(null);
+    }
   };
+  return { handleSocialAuth, loadingStrategy };
 };
+
+export default useSocialAuth;
