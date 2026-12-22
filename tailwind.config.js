@@ -4,7 +4,7 @@ module.exports = {
   darkMode: "class",
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   presets: [require("nativewind/preset")],
-  darkMode: "media", // this tells Tailwind/NativeWind to follow the device color scheme.
+  darkMode: "class", // this tells Tailwind/NativeWind to follow the device color scheme.
   theme: {
     extend: {
       colors: {
